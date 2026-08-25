@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>8 Meses Contigo ❤️</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+
+    background:
+        radial-gradient(circle at 10% 10%, #ffdce9, transparent 25%),
+        radial-gradient(circle at 90% 20%, #e6ddff, transparent 25%),
+        linear-gradient(135deg,#fff5f8,#f8f0ff);
+
+    color:#59404d;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+
+/* ==================================================
+   PANTALLA INICIAL
+================================================== */
+
+#inicio{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    background:
+        radial-gradient(circle at 50% 30%,#ffdce9,#dcd0ff);
+
+    transition:1.2s ease;
+}
+
+#inicio.oculto{
+    opacity:0;
+    pointer-events:none;
+}
+
+.inicio-contenido{
+    width:90%;
+    max-width:600px;
+
+    animation:entrada 1.5s ease;
+}
+
+.corazon-inicio{
+    font-size:85px;
+
+    animation:latido 1.4s infinite;
+}
+
+#inicio h1{
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(55px,10vw,85px);
+
+    color:white;
+
+    text-shadow:
+        0 5px 25px rgba(100,50,90,.2);
+}
+
+#inicio p{
+    color:white;
+    margin:10px 0 30px;
+}
+
+.boton{
+    border:none;
+
+    padding:16px 35px;
+
+    border-radius:50px;
+
+    background:white;
+
+    color:#d65387;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 12px 35px rgba(80,40,90,.2);
+
+    transition:.3s;
+}
+
+.boton:hover{
+    transform:scale(1.08);
+}
+
+
+/* ==================================================
+   CONTENIDO
+================================================== */
+
+.contenido{
+    width:90%;
+    max-width:850px;
+
+    margin:auto;
+
+    padding:80px 0;
+}
+
+.seccion{
+    margin-bottom:110px;
+
+    text-align:center;
+}
+
+.mini{
+    color:#d25584;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    font-size:12px;
+
+    font-weight:600;
+}
+
+.titulo{
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(50px,8vw,80px);
+
+    color:#c94e7f;
+
+    line-height:1;
+
+    margin:15px 0;
+}
+
+.subtitulo{
+    max-width:650px;
+
+    margin:auto;
+
+    line-height:1.8;
+
+    color:#7c626e;
+}
+
+
+/* ==================================================
+   SECCIÓN DE FOTO
+================================================== */
+
+.foto-seccion{
+    margin-top:50px;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+}
+
+
+/* Texto antes de revelar */
+
+.revelando-texto{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:25px;
+
+    color:#9b7181;
+
+    margin-bottom:20px;
+
+    opacity:0;
+
+    animation:
+        aparecerTexto 1.5s ease forwards;
+
+}
+
+
+/* Marco */
+
+.foto-marco{
+
+    position:relative;
+
+    width:min(520px,90vw);
+
+    padding:12px;
+
+    background:white;
+
+    box-shadow:
+        0 20px 55px rgba(80,40,70,.18);
+
+    transform:rotate(-2deg);
+
+    overflow:hidden;
+
+    animation:
+        entradaFoto 1.5s ease .5s forwards;
+
+    opacity:0;
+}
+
+
+/* Imagen */
+
+.foto-marco img{
+
+    width:100%;
+
+    height:500px;
+
+    object-fit:cover;
+
+    display:block;
+
+    filter:
+        brightness(.2)
+        blur(10px)
+        saturate(.5);
+
+    animation:
+        revelarFoto 3s ease 1.4s forwards;
+
+}
+
+
+/* Capa que pasa por encima */
+
+.foto-luz{
+
+    position:absolute;
+
+    inset:12px;
+
+    background:
+
+        linear-gradient(
+            110deg,
+            transparent 30%,
+            rgba(255,255,255,.85) 50%,
+            transparent 70%
+        );
+
+    transform:translateX(-120%);
+
+    animation:
+        destello 2s ease 2s forwards;
+
+    pointer-events:none;
+
+}
+
+
+/* Texto debajo */
+
+.caption{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:23px;
+
+    padding:15px 5px 8px;
+
+    color:#755565;
+
+    opacity:0;
+
+    animation:
+        aparecerTexto 1s ease 3.7s forwards;
+
+}
+
+
+/* ==================================================
+   CONTADOR
+================================================== */
+
+.contador{
+
+    margin:40px auto 0;
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+}
+
+.caja{
+
+    width:125px;
+
+    padding:20px 10px;
+
+    background:rgba(255,255,255,.7);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:22px;
+
+    box-shadow:
+        0 10px 30px rgba(90,40,70,.1);
+}
+
+.numero{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:45px;
+
+    font-weight:bold;
+
+    color:#cf527f;
+}
+
+.etiqueta{
+
+    font-size:10px;
+
+    letter-spacing:1px;
+
+    color:#91717f;
+}
+
+
+/* ==================================================
+   CARTA
+================================================== */
+
+.carta{
+
+    max-width:720px;
+
+    margin:40px auto 0;
+
+    padding:40px;
+
+    text-align:left;
+
+    background:rgba(255,255,255,.75);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:30px;
+
+    box-shadow:
+        0 20px 60px rgba(80,40,70,.12);
+
+    border:
+        1px solid rgba(255,255,255,.9);
+}
+
+.carta h2{
+
+    text-align:center;
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:40px;
+
+    color:#c84d7e;
+
+    margin-bottom:25px;
+}
+
+.carta p{
+
+    line-height:2;
+
+    font-size:16px;
+
+    margin-bottom:18px;
+}
+
+.firma{
+
+    text-align:right;
+
+    margin-top:30px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:25px;
+
+    color:#c84d7e;
+}
+
+
+/* ==================================================
+   8 RAZONES
+================================================== */
+
+.razones{
+
+    margin-top:40px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:18px;
+}
+
+.razon{
+
+    padding:25px;
+
+    text-align:left;
+
+    background:
+        rgba(255,255,255,.7);
+
+    border-radius:22px;
+
+    box-shadow:
+        0 10px 25px rgba(80,40,70,.08);
+
+    transition:.3s;
+}
+
+.razon:hover{
+
+    transform:
+        translateY(-6px);
+}
+
+.razon span{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:35px;
+
+    color:#d45584;
+}
+
+.razon h3{
+
+    color:#694957;
+
+    margin:4px 0;
+}
+
+.razon p{
+
+    font-size:14px;
+
+    line-height:1.6;
+
+    color:#856b77;
+}
+
+
+/* ==================================================
+   MENSAJE SORPRESA
+================================================== */
+
+#mensajeSorpresa{
+
+    display:none;
+
+    max-width:600px;
+
+    margin:30px auto 0;
+
+    padding:30px;
+
+    background:white;
+
+    border-radius:25px;
+
+    box-shadow:
+        0 15px 40px rgba(80,40,70,.12);
+
+    animation:
+        aparecer .8s ease;
+}
+
+#mensajeSorpresa p{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:26px;
+
+    line-height:1.6;
+
+    color:#bd4b78;
+}
+
+
+/* ==================================================
+   FINAL
+================================================== */
+
+.final{
+
+    min-height:70vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+.final-corazon{
+
+    font-size:85px;
+
+    animation:
+        latido 1.4s infinite;
+}
+
+.final h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:
+        clamp(45px,8vw,75px);
+
+    color:#c84f7e;
+
+    margin:15px;
+}
+
+.final p{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:27px;
+
+    color:#795563;
+}
+
+
+/* ==================================================
+   CORAZONES
+================================================== */
+
+.corazon{
+
+    position:fixed;
+
+    bottom:-50px;
+
+    pointer-events:none;
+
+    z-index:50;
+
+    animation:
+        subir linear forwards;
+}
+
+@keyframes subir{
+
+    from{
+        transform:
+            translateY(0)
+            rotate(0);
+
+        opacity:1;
+    }
+
+    to{
+
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+
+        opacity:0;
+    }
+
+}
+
+
+/* ==================================================
+   ANIMACIONES
+================================================== */
+
+@keyframes entrada{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(40px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+
+@keyframes aparecerTexto{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+
+@keyframes entradaFoto{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            rotate(-2deg)
+            translateY(40px)
+            scale(.9);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            rotate(-2deg)
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+@keyframes revelarFoto{
+
+    0%{
+
+        filter:
+            brightness(.2)
+            blur(10px)
+            saturate(.5);
+
+        transform:scale(1.05);
+    }
+
+    50%{
+
+        filter:
+            brightness(.8)
+            blur(3px)
+            saturate(.8);
+
+        transform:scale(1.02);
+    }
+
+    100%{
+
+        filter:
+            brightness(1)
+            blur(0)
+            saturate(1);
+
+        transform:scale(1);
+    }
+
+}
+
+
+@keyframes destello{
+
+    0%{
+
+        transform:
+            translateX(-120%);
+    }
+
+    100%{
+
+        transform:
+            translateX(120%);
+    }
+
+}
+
+
+@keyframes latido{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+
+}
+
+
+/* ==================================================
+   CELULAR
+================================================== */
+
+@media(max-width:650px){
+
+    .razones{
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .carta{
+
+        padding:28px;
+    }
+
+    .foto-marco img{
+
+        height:400px;
+    }
+
+    .caja{
+
+        width:105px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- ==================================================
+     PANTALLA INICIAL
+================================================== -->
+
+<div id="inicio">
+
+    <div class="inicio-contenido">
+
+        <div class="corazon-inicio">
+            ❤️
+        </div>
+
+        <h1>
+            Para una wapota
+        </h1>
+
+        <p>
+            Hice algo especialmente para ti...
+        </p>
+
+        <button
+            class="boton"
+            onclick="abrir()">
+
+            Abrir sorpresa 💌
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     MÚSICA
+
+     Pon tu canción como:
+
+     musica.mp3
+================================================== -->
+
+<audio id="musica" loop>
+
+    <source
+        src="musica.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<main class="contenido">
+
+
+<!-- ==================================================
+     PRESENTACIÓN
+================================================== -->
+
+<section class="seccion">
+
+    <div style="font-size:65px;">
+        🐶🎀❤️
+    </div>
+
+    <div class="mini">
+        Una pequeña celebración
+    </div>
+
+    <h1 class="titulo">
+        ¡Felices 8 mesesotes!
+    </h1>
+
+    <p class="subtitulo">
+
+        Ocho mesesitos que tenemos juntitos jijij
+
+        <br><br>
+
+        Y espero que sean solamente
+        el comienzo. ❤️
+
+    </p>
+
+</section>
+
+
+<!-- ==================================================
+     FOTO REVELADA
+================================================== -->
+
+<section class="seccion">
+
+    <div class="mini">
+        Un recuerdo de nosotros
+    </div>
+
+    <h2 class="titulo">
+        Tú y yo 📸
+    </h2>
+
+
+    <div class="foto-seccion">
+
+        <div class="revelando-texto">
+
+            ✨ FOTITO✨
+
+        </div>
+
+
+        <div class="foto-marco">
+
+            <!--
+                CAMBIA foto.jpg POR TU FOTO
+            -->
+
+            <img
+                src="foto.jpg"
+                alt="Nuestro recuerdo">
+
+            <div class="foto-luz"></div>
+
+            <div class="caption">
+
+                Uno de tantos momentos
+                que quiero tener contigo. ❤️
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     CONTADOR
+================================================== -->
+
+<section class="seccion">
+
+    <div class="mini">
+        Tiempo juntos
+    </div>
+
+    <h2 class="titulo">
+        Y seguimos contando...
+    </h2>
+
+    <p class="subtitulo">
+
+        Porque 8 meses parecen mucho,
+        pero cuando estoy contigo
+        se sienten demasiado poquito.
+
+    </p>
+
+
+    <div class="contador">
+
+        <div class="caja">
+
+            <div class="numero">
+                8
+            </div>
+
+            <div class="etiqueta">
+                MESES
+            </div>
+
+        </div>
+
+
+        <div class="caja">
+
+            <div class="numero">
+                ∞
+            </div>
+
+            <div class="etiqueta">
+                RECUERDOS
+            </div>
+
+        </div>
+
+
+        <div class="caja">
+
+            <div class="numero">
+                1
+            </div>
+
+            <div class="etiqueta">
+                Amorcito
+            </div>
+
+        </div>
+
+
+        <div class="caja">
+
+            <div class="numero">
+                ❤️
+            </div>
+
+            <div class="etiqueta">
+                MUCHO AMOR
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     CARTA
+================================================== -->
+
+<section class="seccion">
+
+    <div class="mini">
+        De mí para ti
+    </div>
+
+    <h2 class="titulo">
+        Una carta ❤️
+    </h2>
+
+
+    <div class="carta">
+
+        <h2>
+            Para mi chiquilla
+        </h2>
+
+
+        <p>
+
+            Hoy cumplimos <b>8 mesesotes</b>
+            y quería hacerte algo diferente
+            para recordarte lo especial que eres
+            para mí.
+
+        </p>
+
+
+        <p>
+
+            A veces pienso en todo lo que ha pasado
+            desde que comenzamos y me da mucha felicidad y alegria
+        </p>
+
+
+        <p>
+
+            Gracias por cada risa, por cada abrazo, cada beso todo todo 
+            mi amorrr
+        </p>
+
+
+        <p>
+
+            Me gusta pensar que todavía nos quedan
+            muchísimas cosas por vivir.
+           
+        </p>
+
+
+        <p>
+
+            No sé exactamente qué nos espera
+            más adelante, pero sí sé que me hace feliz
+            poder compartir este pedacito de mi vida
+            contigo.
+
+        </p>
+
+
+        <p>
+
+            Gracias por estos <b>8 mesesotes</b>,
+            amorcito. Espero que sean solamente
+            una pequeña parte de todos los meses
+            que todavía nos faltan. ❤️
+
+        </p>
+
+
+        <div class="firma">
+
+            Te amo muchísimo. ❤️
+
+            <br><br>
+
+            Yo
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     8 RAZONES
+================================================== -->
+
+<section class="seccion">
+
+    <div class="mini">
+        Porque eres tú
+    </div>
+
+    <h2 class="titulo">
+        8 razones ❤️
+    </h2>
+
+    <p class="subtitulo">
+
+        Podría escribir muchísimas más,
+        pero hoy toca celebrar nuestros
+        ocho meses.
+
+    </p>
+
+
+    <div class="razones">
+
+
+        <div class="razon">
+
+            <span>01</span>
+
+            <h3>
+                Tu forma de ser
+            </h3>
+
+            <p>
+                Porque hay cosas de ti que simplemente
+                hacen que seas tú y nadie más.
+            </p>
+
+        </div>
+
+
+        <div class="razon">
+
+            <span>02</span>
+
+            <h3>
+                Tus sonrisas
+            </h3>
+
+            <p>
+                Porque siempre terminan convirtiéndose
+                en uno de mis momentos favoritos.
+            </p>
+
+        </div>
+
+
+        <div class="razon">
+
+            <span>03</span>
+
+            <h3>
+                Nuestras tonterías
+            </h3>
+
+            <p>
+                Porque contigo hasta las cosas más
+                absurdas terminan siendo buenos recuerdos.
+            </p>
+
+        </div>
+
+
+        <div class="razon">
+
+            <span>04</span>
+
+            <h3>
+                Tu compañía
+            </h3>
+
+            <p>
+                Porque simplemente compartir tiempo
+                contigo ya hace diferente el día.
+            </p>
+
+        </div>
+
+
+        <div class="razon">
+
+            <span>05</span>
+
+            <h3>
+                Lo que hemos vivido
+            </h3>
+
+            <p>
+                Porque cada experiencia juntos forma parte de lo nuestro
+            </p>
+
+        </div>
+
+
+        <div class="razon">
+
+            <span>06</span>
+
+            <h3>
+                Nuestros recuerdos
+            </h3>
+
+            <p>
+                Porque tenemos momentos que siempre
+                voy a recordar con muchísimo cariño.
+            </p>
+
+        </div>
+
+
+        <div class="razon">
+
+            <span>07</span>
+
+            <h3>
+                Porque eres especial
+            </h3>
+
+            <p>
+                No por una sola cosa, sino por todas
+                esas pequeñas cosas que te hacen ser tú.
+            </p>
+
+        </div>
+
+
+        <div class="razon">
+
+            <span>08</span>
+
+            <h3>
+                Porque eres tú
+            </h3>
+
+            <p>
+                Y probablemente esta sea la razón
+                más importante de todas. ❤️
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     MENSAJE FINAL SORPRESA
+================================================== -->
+
+<section class="seccion">
+
+    <div class="mini">
+        Una última cosa...
+    </div>
+
+    <h2 class="titulo">
+        Tengo algo más para ti 👀
+    </h2>
+
+
+    <button
+        class="boton"
+        onclick="sorpresa()">
+
+        Abrir mensaje 💌
+
+    </button>
+
+
+    <div id="mensajeSorpresa">
+
+        <p>
+
+            Si llegaste hasta aquí...
+
+            <br><br>
+
+            probablemente ya te diste cuenta
+            de que no importa cuántas palabras
+            escriba o cuántas páginas haga...
+
+            <br><br>
+
+            <b>
+            nunca me van a alcanzar para explicar
+            lo mucho que te amoooo. ❤️
+            </b>
+
+            <br><br>
+
+            Felices 8 mesesotes, mi niña. 🥹💗
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     FINAL
+================================================== -->
+
+<section class="seccion final">
+
+    <div class="final-corazon">
+        ❤️
+    </div>
+
+    <h2>
+        8 meses de nosotros
+    </h2>
+
+    <p>
+        y espero que sean muchísimos más.
+    </p>
+
+    <p style="
+        margin-top:25px;
+        font-family:Poppins;
+        font-size:12px;
+        letter-spacing:4px;
+        color:#ad8494;
+    ">
+
+        ESTA HISTORIA APENAS COMIENZA
+
+    </p>
+
+    <div style="
+        font-size:50px;
+        margin-top:30px;
+    ">
+
+        💗
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<script>
+
+/* ==================================================
+   ABRIR SORPRESA
+================================================== */
+
+function abrir(){
+
+    const inicio =
+        document.getElementById("inicio");
+
+    const musica =
+        document.getElementById("musica");
+
+
+    inicio.classList.add("oculto");
+
+
+    musica.play().catch(() => {});
+
+
+    iniciarCorazones();
+
+}
+
+
+/* ==================================================
+   MENSAJE SORPRESA
+================================================== */
+
+function sorpresa(){
+
+    const mensaje =
+        document.getElementById(
+            "mensajeSorpresa"
+        );
+
+
+    if(
+        mensaje.style.display === "block"
+    ){
+
+        mensaje.style.display = "none";
+
+    }
+
+    else{
+
+        mensaje.style.display = "block";
+
+
+        for(
+            let i=0;
+            i<30;
+            i++
+        ){
+
+            setTimeout(
+                crearCorazon,
+                i*80
+            );
+
+        }
+
+    }
+
+}
+
+
+/* ==================================================
+   CORAZONES
+================================================== */
+
+function crearCorazon(){
+
+    const corazon =
+        document.createElement("div");
+
+
+    corazon.className =
+        "corazon";
+
+
+    const emojis = [
+
+        "❤️",
+        "💗",
+        "💕",
+        "💖",
+        "💘",
+        "💞",
+        "✨",
+        "🌸"
+
+    ];
+
+
+    corazon.innerHTML =
+        emojis[
+            Math.floor(
+                Math.random()
+                *
+                emojis.length
+            )
+        ];
+
+
+    corazon.style.left =
+        Math.random()*100+"vw";
+
+
+    corazon.style.fontSize =
+        (15+Math.random()*30)+"px";
+
+
+    const duracion =
+        4+Math.random()*5;
+
+
+    corazon.style.animationDuration =
+        duracion+"s";
+
+
+    document.body.appendChild(
+        corazon
+    );
+
+
+    setTimeout(
+        ()=>corazon.remove(),
+        duracion*1000
+    );
+
+}
+
+
+function iniciarCorazones(){
+
+    setInterval(
+        crearCorazon,
+        700
+    );
+
+}
+
+</script>
+
+</body>
+</html>
